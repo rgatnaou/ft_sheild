@@ -37,6 +37,9 @@ Keycode: 4242
 $> ?
 ?        show help
 shell    Spawn remote shell on 4242
+quine    Print a quine program
+info     Show system information
+stats    Show I/O statistics
 quit     disconnect
 $> shell
 Spawning shell on port 4242

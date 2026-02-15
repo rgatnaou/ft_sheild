@@ -42,7 +42,7 @@ TARGET			= $(BIN_DIR)/$(PROJECT_NAME)
 
 # Compiler and flags
 CC				= gcc
-CFLAGS			= -Wall -Wextra -Werror -O2 -g -I$(INC_DIR)
+CFLAGS			= -Wall -Wextra -Werror -Os -s -I$(INC_DIR)
 LDFLAGS			=
 
 # ============================================================================
@@ -76,6 +76,7 @@ $(TARGET): $(OBJECTS)
 	@$(CC) $(OBJECTS) $(LDFLAGS) -o $(TARGET)
 	@echo "[OK] Build complete: $(TARGET)"
 	@chmod +x $(TARGET)
+	@-upx --best $(TARGET) 2>/dev/null || true
 
 # ============================================================================
 # CLEANING RULES
